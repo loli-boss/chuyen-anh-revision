@@ -31,7 +31,16 @@ window.ST = (() => {
     const ws = read("rv-wsel"); if (typeof ws === "number" && ws >= 0 && ws < 9) s.wsel = "wr" + String(ws + 1).padStart(2, "0");
     s.migrated = true; save();
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch (e) { return false; } }
+  // s.updated = when the progress last really changed (used by js/sync.js to tell which copy is newer).
+  const body = o => JSON.stringify(Object.assign({}, o, {updated: 0}));
+  let last = body(s), onSave = null;
+  function save() {
+    const b = body(s);
+    if (b !== last) { s.updated = new Date().toISOString(); last = b; if (onSave) setTimeout(onSave); }
+    try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch (e) { return false; }
+  }
+  // Replace everything with a copy from the server (keeps its own s.updated).
+  function replace(d) { s = merge(d); s.migrated = true; last = body(s); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 
   function exportData() {
     const blob = new Blob([JSON.stringify({app: "english-revision", v: 2, exported: new Date().toISOString(), data: s}, null, 2)], {type: "application/json"});
@@ -50,7 +59,8 @@ window.ST = (() => {
       apply() { s = merge(d); s.migrated = true; save(); }};
   }
   return {
-    get s() { return s; }, save, migrate, today, exportData, parseBackup,
+    get s() { return s; }, save, replace, migrate, today, exportData, parseBackup,
+    set onSave(f) { onSave = f; },
     set(path, val) { const ks = path.split("."); let o = s; while (ks.length > 1) { const k = ks.shift(); o = o[k] = o[k] || {}; } o[ks[0]] = val; save(); }
   };
 })();

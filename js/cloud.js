@@ -52,11 +52,13 @@ window.CLOUD = (() => {
       const e = fail("This account has no role.", 403); e.vi = "Tài khoản này chưa được gán vai trò (Học viên hoặc Người chữa) trong Supabase."; throw e;
     }
     ses.role = role; keep(ses);
+    window.dispatchEvent(new Event("rv-auth"));
     return ses;
   }
   async function signOut() {
     try { if (ses) await call("/auth/v1/logout", {method: "POST"}); } catch (e) { /* already signed out */ }
     keep(null);
+    window.dispatchEvent(new Event("rv-auth"));
   }
   const SEL = "id,topic_id,prompt,body,created_at,updated_at,reviews(id,annotations,overall,score,finished,updated_at)";
   const fix = s => { const r = s.reviews; s.review = Array.isArray(r) ? r[0] || null : r || null; delete s.reviews; return s; };
@@ -77,6 +79,11 @@ window.CLOUD = (() => {
     async remove(sid) {
       const r = await rest("submissions?id=eq." + id(sid), {method: "DELETE", headers: rep});
       if (!r || !r.length) { const e = fail("Not allowed", 403); e.vi = "Không xóa được bài này."; throw e; }
+    },
+    // Study progress: one row per student. The student sees only their own row; the reviewer sees the student's.
+    async getProgress() { const r = await rest("progress?select=data,updated_at&order=updated_at.desc&limit=1"); return r && r[0] ? r[0] : null; },
+    async putProgress(data, updated_at) {
+      return rest("progress?on_conflict=student_id", {method: "POST", body: {data, updated_at}, headers: {Prefer: "resolution=merge-duplicates,return=minimal"}});
     },
     async saveReview(submission_id, data) {
       const r = await rest("reviews?on_conflict=submission_id", {method: "POST", body: Object.assign({submission_id}, data), headers: {Prefer: "resolution=merge-duplicates,return=representation"}});

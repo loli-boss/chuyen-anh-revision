@@ -56,8 +56,8 @@ function drawTabs() {
   const pill = id => { const k = (TABS.find(t => t[0] === id) || [])[2]; return `<a href="#${id}" class="${id === cur || (id === "writing" && cur === "subs") ? "on" : ""}">${NAME[id]}<span class="vi-sub">${TVI[id]}</span>${k && best[k] != null ? `<small>${best[k]}%</small>` : ""}</a>`; };
   $("subtabs").innerHTML = kids ? `<div class="pills">${kids.map(pill).join("")}</div>` + (cur === "writing" || cur === "subs" ? `<div class="pills mini"><a href="#writing" class="${cur === "writing" ? "on" : ""}">Essays<span class="vi-sub">Viết bài</span></a><a href="#subs" class="${cur === "subs" ? "on" : ""}">Submissions<span class="vi-sub">Bài nộp</span></a></div>` : "") : "";
   $("subtabs").hidden = !kids;
-  const s = ST.s.start, e = PLAN.add(s, 55), dm = d => d.slice(8, 10) + "." + d.slice(5, 7);
-  $("heroDates").innerHTML = `${dm(s)} <b>▸</b> ${dm(e)}`;
+  const C = window.RV_CONFIG || {}, goal = C.countdownDate || "2027-06-01", left = Math.max(0, PLAN.diff(ST.today(), goal));
+  $("heroDates").innerHTML = `<span class="cd-l">Countdown to:</span> ${esc(C.countdownLabel || "June 2027")}<small class="cd-n">${left} days left · còn ${left} ngày</small>`;
   $("bests").innerHTML = TABS.filter(t => t[2]).map(([, n, k]) => `<li>${n}: ${best[k] != null ? `<b>${best[k]}%</b> best` : "not checked yet"}</li>`).join("");
 }
 function route() {
