@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chuyên Anh Revision</title>
+<meta name="description" content="English revision for chuyên Anh exams: flashcards, idioms, collocations, phrasal verbs, word formation, sentence transformation and writing, by topic and level.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">English revision · Ôn thi chuyên Anh</p>
+    <div class="top">
+      <div class="hero">
+        <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✧</span>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="hero-in">
+          <figure class="photo"><img src="img/nguyen-trai.webp" alt="Trường THPT Chuyên Nguyễn Trãi" width="883" height="586"></figure>
+          <div class="goal">
+            <h1><span class="script">Straight to</span> Chuyên Nguyễn Trãi</h1>
+            <p class="lead-vi">Bài học, luyện tập và lịch ôn mỗi ngày, soạn từ thư mục Drive của lớp. Học xong một phần thì tự kiểm tra.</p>
+            <div class="dates" id="heroDates" title="Your study plan · Lịch ôn"></div>
+          </div>
+        </div>
+      </div>
+      <nav class="apps" id="tabs" aria-label="Main sections"></nav>
+    </div>
+    <nav class="subtabs" id="subtabs" aria-label="Sub-sections" hidden></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="today"><div id="todayBox"></div></section>
+  <section id="calendar"><div id="calBox"></div></section>
+  <div id="focusBar"></div>
+  <div class="filters" id="filters">
+    <div class="chips" id="lvChips" role="group" aria-label="Level"></div>
+    <select id="tpSel" aria-label="Topic"></select>
+    <input type="search" id="search" placeholder="Search words, meanings, examples" aria-label="Search">
+  </div>
+
+  <section id="cards">
+    <div class="deck">
+      <div>
+        <div class="row" style="justify-content:space-between;margin-bottom:12px">
+          <select id="deckSel" aria-label="Deck">
+            <option value="due">Due for review (Cần ôn hôm nay)</option><option value="all">All decks</option><option value="VO">Vocabulary</option><option value="ID">Idioms</option><option value="CO">Collocations</option><option value="PV">Phrasal verbs</option>
+          </select>
+          <label class="row" style="gap:6px"><input type="checkbox" id="hideKnown"> Hide cards I remember</label>
+        </div>
+        <div class="stage"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Flashcard, press to flip">
+          <div class="face front"><div class="meta" id="fMeta"></div><div class="big" id="fTerm"></div><div class="ipa" id="fSub"></div><div class="hint">Tap or press Space to flip</div></div>
+          <div class="face back"><div class="meta" id="bMeta"></div><div class="vi" id="bVi"></div><div class="en" id="bEn"></div><div class="ex" id="bEx"></div></div>
+        </div></div>
+        <div class="ctl">
+          <button class="btn" id="prev">← Previous</button>
+          <button class="btn" id="again">Not yet<span class="vi-sub">Chưa nhớ</span></button>
+          <button class="btn main" id="know">Remember ✓<span class="vi-sub">Nhớ</span></button>
+          <button class="btn" id="next">Next →</button>
+          <button class="btn" id="shuf">Shuffle</button>
+        </div>
+      </div>
+      <aside class="side">
+        <h3>Your deck</h3>
+        <div id="deckStat"></div>
+        <div class="prog"><i id="deckBar"></i></div>
+        <p class="tp" style="margin:4px 0 14px">Remember moves the card to its next review (1 → 3 → 7 → 14 → 30 days). Not yet brings it back tomorrow. Keys: Space flip, ← → move, K remember, J not yet.<span class="vi-sub">Nhớ: lùi lịch ôn sang mốc tiếp theo. Chưa nhớ: ôn lại vào ngày mai.</span></p>
+        <h3>Check your progress</h3>
+        <ul id="bests"></ul>
+        <button class="btn" id="resetKnown" style="margin-top:12px">Reset known cards</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="vocab"><div class="head"><div><h2>Vocabulary <span class="vi-sub">Từ vựng</span></h2><p>A2 to C1 words by level and topic, with IPA, meaning, an example with its translation and other word forms.<span class="vi-sub">Từ vựng A2–C1 theo cấp độ và chủ đề: phiên âm, nghĩa, ví dụ kèm bản dịch và các dạng từ khác.</span></p></div></div><div class="list" id="L_VO"></div><div class="more" id="M_VO"></div><div class="check" id="C_VO"></div></section>
+  <section id="idioms"><div class="head"><div><h2>Idioms</h2><p>Fixed expressions that the lexico-grammar and sentence-transformation questions test most. The highlighted word is the one exam gaps usually remove.</p></div></div><div class="list" id="L_ID"></div><div class="check" id="C_ID"></div></section>
+  <section id="collocations"><div class="head"><div><h2>Collocations</h2><p>Words that naturally go together. Learn the pair, not the single word.</p></div></div><div class="list" id="L_CO"></div><div class="check" id="C_CO"></div></section>
+  <section id="phrasal"><div class="head"><div><h2>Phrasal verbs</h2><p>Verb + particle combinations from the lessons, from everyday to advanced. Remember: in formal essays, prefer a one-word verb (postpone, not put off).</p></div></div><div class="list" id="L_PV"></div><div class="check" id="C_PV"></div></section>
+  <section id="wordform"><div class="head"><div><h2>Word formation</h2><p>Write the correct form of the word in capitals, then translate the whole sentence into Vietnamese. Check unlocks when every box in the set is filled.<span class="vi-sub">Viết dạng đúng của từ in hoa, rồi tự dịch cả câu sang tiếng Việt. Nút Check chỉ mở khi đã điền hết các ô.</span></p></div></div><div class="sets" id="N_WF"></div><div class="drill" id="L_WF"></div></section>
+  <section id="transform"><div class="head"><div><h2>Sentence transformation</h2><p>Rewrite each sentence using the word given, keeping the meaning. Five sentences per set; after checking you see the answer and a Vietnamese explanation of the structure.<span class="vi-sub">Viết lại câu với từ cho sẵn, giữ nguyên nghĩa. Mỗi bộ 5 câu; sau khi kiểm tra sẽ có đáp án và giải thích cấu trúc bằng tiếng Việt.</span></p></div></div><div class="sets" id="N_TR"></div><div class="drill" id="L_TR"></div></section>
+
+  <section id="writing">
+    <div class="head"><div><h2>Writing <span class="vi-sub">Viết luận</span></h2><p>Choose a topic, follow the plan, use the suggested phrases, write your draft, check it, then submit it for correction.<span class="vi-sub">Chọn đề, làm theo dàn ý, dùng các cụm từ gợi ý, viết bài, tự kiểm tra rồi nộp để được chữa.</span></p></div></div>
+    <div class="wgrid">
+      <div>
+        <div class="tlist" id="tlist"></div>
+        <details class="panel rules" style="margin-top:16px" open>
+          <summary><h3>Writing rules <span class="vi-sub">Quy tắc viết luận</span></h3></summary>
+          <h4>1. Diễn đạt lại đề <span class="tp">(Paraphrase the prompt)</span></h4>
+          <p>Không chép nguyên câu đề. Viết lại cùng ý bằng một trong bốn cách:</p>
+          <ul><li>Dùng từ đồng nghĩa: <i>banned → prohibited</i></li><li>Đổi từ loại: <i>have a negative effect on → negatively affect</i></li><li>Đổi cấu trúc câu: <i>People think that… → It is widely believed that…</i></li><li>Dùng từ trái nghĩa + phủ định: <i>find it hard → may not find it easy</i></li></ul>
+          <h4>2. Mở bài <span class="tp">(Introduction)</span></h4>
+          <p>Gồm 2–3 câu: câu diễn đạt lại đề và câu nêu quan điểm (thesis) thật rõ. Chưa đưa ví dụ hay chi tiết.</p>
+          <ul><li><i>It is often argued that students should wear uniforms. I firmly believe that uniforms do more good than harm.</i></li></ul>
+          <h4>3. Thân bài theo PEEL <span class="tp">(Body paragraphs)</span></h4>
+          <ul><li><b>P</b>oint, câu chủ đề: phải cụ thể. Sai: <i>Education is important.</i> Đúng: <i>Uniforms reduce peer pressure about clothes.</i></li>
+            <li><b>E</b>xplain, giải thích: vì sao luận điểm đúng (<i>This is because…</i>).</li>
+            <li><b>E</b>xample, ví dụ: lấy ví dụ thực tế, ai cũng biết (<i>For instance, many Japanese schools…</i>). Không dùng chuyện cá nhân như <i>my mom and I…</i></li>
+            <li><b>L</b>ink, nối lại luận điểm: <i>This example demonstrates that…</i></li></ul>
+          <h4>4. Kết bài <span class="tp">(Conclusion)</span></h4>
+          <p>Nhắc lại quan điểm bằng từ khác và tóm tắt hai ý chính. Không thêm ý mới, không chép lại mở bài.</p>
+          <ul><li><i>In conclusion, although uniforms may limit self-expression, I believe their benefits are greater.</i></li></ul>
+          <h4>5. Văn phong trang trọng <span class="tp">(Formal style)</span></h4>
+          <ul><li>Không dùng thành ngữ, cụm động từ: <i>put off → postpone</i>, <i>find out → discover</i></li><li>Không viết tắt: <i>don't → do not</i>, <i>it's → it is</i></li><li>Tránh khẳng định tuyệt đối: <i>always → in most cases</i>, <i>everyone → many people</i></li><li>Dùng ngôn ngữ rào đón (hedging): <i>It could be argued that…</i>, <i>tends to</i>, <i>to a large extent</i></li></ul>
+          <h4>6. Độ dài <span class="tp">(Length)</span></h4>
+          <ul><li>Foundation 150–200 từ · Intermediate 250–300 từ · Advanced 300–350 từ</li></ul>
+        </details>
+        <details class="panel" style="margin-top:16px">
+          <summary><h3>Phrase bank <span class="vi-sub">Kho cụm từ hay</span></h3></summary>
+          <div id="pbank"></div>
+        </details>
+      </div>
+      <div class="panel" id="wpanel"></div>
+    </div>
+  </section>
+  <section id="reading">
+    <div class="head"><div><h2>Reading <span class="vi-sub">Đọc hiểu</span></h2><p>Exam-style passages written for this site, modelled on the reading tasks in the class Drive (PTNK, Hà Nội, HSG). Read, choose A–D, then check: every answer has a Vietnamese explanation that points to the paragraph.<span class="vi-sub">Bài đọc viết riêng cho website theo dạng đề đọc hiểu trong Drive lớp (PTNK, Sở Hà Nội, HSG). Đọc, chọn A–D rồi kiểm tra; mỗi câu có giải thích tiếng Việt chỉ rõ đoạn văn.</span></p></div></div>
+    <div id="rlist"></div><div class="panel" id="rpanel"></div>
+  </section>
+  <section id="subs">
+    <div class="head"><div><h2>Submissions <span class="vi-sub">Bài nộp</span></h2><p>Essays you submitted, their status and the reviewer's corrections. Reload the page to see new corrections.<span class="vi-sub">Các bài đã nộp, trạng thái và phần chữa của người chữa. Tải lại trang để xem phần chữa mới.</span></p></div></div>
+    <div id="subBox"></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="databox">
+      <div>
+        <h2>Your data on this device</h2>
+        <p class="tp" style="margin:4px 0 0">Progress is saved only in this browser. Download a backup to move it to another computer.<br><span class="vi-sub">Tiến độ chỉ lưu trên trình duyệt này. Tải file sao lưu để chuyển sang máy khác.</span></p>
+      </div>
+      <div class="row">
+        <button class="btn main" id="bkExport">Back up (.json)</button>
+        <label class="btn" for="bkFile" style="display:inline-flex;align-items:center">Restore from file…</label>
+        <input type="file" id="bkFile" accept=".json,application/json" hidden>
+      </div>
+    </div>
+    <div id="bkMsg" role="status"></div>
+
+    <h2>About this set</h2>
+    <p>Content comes from these lessons in the class Drive folder: Day 1 (Multiple-choice, with key), Day 107 (119 lexico-grammar questions), Day 108 (69 sentence transformations), Day 113 (89 word-form questions and the Writing Tutorial). Meanings follow the class notes. The example sentences are newly written for this site, so the quizzes don't repeat the exam questions word for word.</p>
+    <details><summary>Corrections to the class notes</summary>
+      <ul>
+        <li><b>come a cropper</b>: the fixed form uses “a”, not “come the cropper” (Lexico Q22).</li>
+        <li><b>under the gun</b> means under pressure or facing a tight deadline, not “being criticised” (Lexico Q17).</li>
+        <li><b>add salt to</b> (Lexico Q112) doesn't appear to be a recognised idiom; the usual phrase is <i>add spice to</i>. Check with your teacher.</li>
+        <li><b>revert</b> means go back to a previous state; using it to mean “reply” is mainly Indian business English (Lexico Q119).</li>
+        <li><b>absent-minded</b> = hay quên (the notes have a typo, “hay quân”).</li>
+        <li><b>qualitative</b> = định tính (about quality); “về lượng” is <i>quantitative</i>. <b>qualifiedly</b> means with reservations or limits (Word form Q43).</li>
+        <li><b>heads-up</b> = a warning given in advance (lời báo trước), not a reprimand (Word form Q56).</li>
+        <li><b>throw / pour cold water on</b> takes an idea or plan as its object: pour cold water on his plans (Transformation Q40).</li>
+        <li>Transformation Q44: “carrying out it” should be “carrying it out”. Q49: use “No matter how persistent my brother was…” to agree with “could not”.</li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+<dialog id="bkDlg">
+  <h3>Restore this backup? <span class="vi-sub">Khôi phục bản sao lưu này?</span></h3>
+  <div id="bkSum"></div>
+  <p class="warnc">This replaces the progress saved on this device. <span class="vi-sub">Thao tác này ghi đè tiến độ đang lưu trên máy.</span></p>
+  <div class="row"><button class="btn main" id="bkOk">Restore</button><button class="btn" id="bkCancel">Cancel</button></div>
+</dialog>
+
+<script src="js/rv.js"></script>
+<script src="data/vocab-a2.js"></script>
+<script src="data/vocab-b1.js"></script>
+<script src="data/vocab-b2.js"></script>
+<script src="data/vocab-c1.js"></script>
+<script src="data/idioms.js"></script>
+<script src="data/collocations.js"></script>
+<script src="data/collocations-2.js"></script>
+<script src="data/phrasal.js"></script>
+<script src="data/phrasal-2.js"></script>
+<script src="data/phrasal-ex.js"></script>
+<script src="data/wordform.js"></script>
+<script src="data/transform.js"></script>
+<script src="data/writing.js"></script>
+<script src="data/phrases.js"></script>
+<script src="data/reading-1.js"></script>
+<script src="data/reading-2.js"></script>
+<script src="data/reading-3.js"></script>
+<script src="data/reading-4.js"></script>
+<script src="config.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/store.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/today.js"></script>
+<script src="js/exercise.js"></script>
+<script src="js/subs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
