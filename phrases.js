@@ -1,0 +1,67 @@
+// Writing phrase bank: 7 groups × 8 phrases. Each essay gets 7–8 of them, one per group, rotating (see app.js phrasesFor).
+// Columns: g = group, en = phrase, vi = meaning, ex = example sentence ([…] marks the phrase).
+RV.data("phrases", ["g", "en", "vi", "ex"], [
+// Introduction · Mở bài
+["intro", "It is often argued that…", "Người ta thường cho rằng…", "[It is often argued that] homework does more harm than good."],
+["intro", "There is an ongoing debate about whether…", "Hiện đang có nhiều tranh luận về việc liệu…", "[There is an ongoing debate about whether] children should own smartphones."],
+["intro", "In recent years, … has become increasingly…", "Những năm gần đây, … ngày càng…", "[In recent years,] online learning [has become increasingly] popular."],
+["intro", "Opinions are divided on…", "Có nhiều ý kiến trái chiều về…", "[Opinions are divided on] whether tourism benefits local communities."],
+["intro", "It is widely believed that…", "Nhiều người tin rằng…", "[It is widely believed that] regular exercise improves mental health."],
+["intro", "This essay will examine…", "Bài luận này sẽ xem xét…", "[This essay will examine] both sides of the argument before reaching a conclusion."],
+["intro", "… has sparked considerable controversy.", "… đã gây ra nhiều tranh cãi.", "The use of AI in schools [has sparked considerable controversy]."],
+["intro", "A growing number of people…", "Ngày càng có nhiều người…", "[A growing number of people] are choosing to work from home."],
+// Opinion · Nêu quan điểm
+["opinion", "I firmly believe that…", "Tôi tin chắc rằng…", "[I firmly believe that] uniforms create a sense of equality among students."],
+["opinion", "In my view, …", "Theo quan điểm của tôi, …", "[In my view,] public transport deserves more investment than new roads."],
+["opinion", "I would argue that…", "Tôi cho rằng…", "[I would argue that] failure teaches us more than success."],
+["opinion", "I partly agree with this statement, as…", "Tôi đồng ý một phần với nhận định này, vì…", "[I partly agree with this statement, as] homework is useful but often excessive."],
+["opinion", "From my perspective, …", "Theo góc nhìn của tôi, …", "[From my perspective,] learning a language early is a clear advantage."],
+["opinion", "It seems to me that…", "Đối với tôi, có vẻ như…", "[It seems to me that] teenagers are under more pressure than ever."],
+["opinion", "I am convinced that…", "Tôi hoàn toàn tin rằng…", "[I am convinced that] governments must lead the fight against plastic waste."],
+["opinion", "To a large extent, I agree that…", "Ở mức độ lớn, tôi đồng ý rằng…", "[To a large extent, I agree that] money cannot buy lasting happiness."],
+// Adding ideas · Thêm ý
+["add", "Furthermore, …", "Hơn nữa, …", "[Furthermore,] part-time jobs teach students how to manage money."],
+["add", "In addition, …", "Thêm vào đó, …", "[In addition,] cycling to school saves families a considerable amount of money."],
+["add", "Moreover, …", "Ngoài ra, …", "[Moreover,] online shops allow customers to compare prices instantly."],
+["add", "Another key point is that…", "Một điểm quan trọng khác là…", "[Another key point is that] tourism creates jobs for young people."],
+["add", "Not only … but also …", "Không chỉ … mà còn …", "Reading [not only] improves vocabulary [but also] develops imagination."],
+["add", "What is more, …", "Hơn thế nữa, …", "[What is more,] fast food is often high in salt and sugar."],
+["add", "Apart from this, …", "Ngoài điều này ra, …", "[Apart from this,] a gap year gives students time to mature."],
+["add", "A further advantage is that…", "Một lợi ích nữa là…", "[A further advantage is that] remote workers spend no time commuting."],
+// Contrast · Đối lập, nhượng bộ
+["contrast", "However, …", "Tuy nhiên, …", "Exams are efficient. [However,] they rarely measure creativity."],
+["contrast", "On the other hand, …", "Mặt khác, …", "[On the other hand,] city life can be stressful and expensive."],
+["contrast", "Nevertheless, …", "Dù vậy, …", "The plan is costly. [Nevertheless,] its long-term benefits are significant."],
+["contrast", "Although …, …", "Mặc dù …, …", "[Although] social media connects people, it can also isolate them."],
+["contrast", "While some argue that …, others …", "Trong khi một số người cho rằng …, những người khác …", "[While some argue that] exams are fair, [others] believe they are too stressful."],
+["contrast", "In contrast, …", "Ngược lại, …", "Rural areas are quiet. [In contrast,] cities are noisy and crowded."],
+["contrast", "Admittedly, …", "Phải thừa nhận rằng, …", "[Admittedly,] uniforms may limit students' self-expression."],
+["contrast", "Despite the fact that …, …", "Mặc dù thực tế là …, …", "[Despite the fact that] space research is expensive, it has produced useful technology."],
+// Examples · Ví dụ
+["example", "For instance, …", "Chẳng hạn, …", "[For instance,] many Japanese schools require students to clean their classrooms."],
+["example", "For example, …", "Ví dụ, …", "[For example,] Singapore has an efficient and affordable metro system."],
+["example", "A case in point is …", "Một ví dụ điển hình là …", "[A case in point is] Finland, where students receive little homework."],
+["example", "… such as …", "… chẳng hạn như …", "Outdoor activities [such as] hiking and cycling improve fitness."],
+["example", "This is clearly illustrated by …", "Điều này được minh họa rõ qua …", "[This is clearly illustrated by] the success of online platforms like Shopee."],
+["example", "To illustrate, …", "Để minh họa, …", "[To illustrate,] a student who fails a test may learn to plan more carefully."],
+["example", "This example demonstrates that …", "Ví dụ này cho thấy …", "[This example demonstrates that] good public transport reduces traffic."],
+["example", "Take … as an example.", "Lấy … làm ví dụ.", "[Take] Hoi An [as an example]: tourism has preserved its old houses."],
+// Cause and effect · Nguyên nhân, kết quả
+["cause", "As a result, …", "Kết quả là, …", "Teenagers sleep less. [As a result,] they find it hard to concentrate."],
+["cause", "Therefore, …", "Vì vậy, …", "Sugary drinks cause obesity. [Therefore,] a tax on them seems reasonable."],
+["cause", "Consequently, …", "Do đó, …", "Many young people move to cities. [Consequently,] villages are ageing."],
+["cause", "This is because …", "Điều này là vì …", "Online shopping is popular. [This is because] it saves time."],
+["cause", "… leads to …", "… dẫn đến …", "Excessive screen time often [leads to] poor sleep."],
+["cause", "Due to …, …", "Do …, … (theo sau là danh từ)", "[Due to] rising prices, many families cook at home."],
+["cause", "… has a significant impact on …", "… có tác động lớn đến …", "Family life [has a significant impact on] children's confidence."],
+["cause", "One of the main reasons for this is …", "Một trong những lý do chính là …", "[One of the main reasons for this is] the pressure to get high grades."],
+// Conclusion · Kết bài
+["concl", "In conclusion, …", "Tóm lại, …", "[In conclusion,] the benefits of uniforms outweigh the drawbacks."],
+["concl", "To sum up, …", "Tóm lại, …", "[To sum up,] both studying alone and in groups have their place."],
+["concl", "On balance, …", "Cân nhắc mọi mặt, …", "[On balance,] online shopping does more good than harm."],
+["concl", "Overall, …", "Nhìn chung, …", "[Overall,] working from home suits some people better than others."],
+["concl", "All things considered, …", "Xét mọi khía cạnh, …", "[All things considered,] a gap year can be a valuable experience."],
+["concl", "For the reasons mentioned above, …", "Vì những lý do nêu trên, …", "[For the reasons mentioned above,] I believe homework should be reduced, not banned."],
+["concl", "It is clear that …", "Rõ ràng là …", "[It is clear that] stress among teenagers needs urgent attention."],
+["concl", "Ultimately, …", "Suy cho cùng, …", "[Ultimately,] happiness depends more on relationships than on money."]
+]);
