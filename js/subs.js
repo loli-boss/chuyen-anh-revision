@@ -249,5 +249,7 @@ window.SUBS = (() => {
     list = null;
     return r;
   }
+  // signed in or out from the button at the top of the page: refresh this section
+  window.addEventListener("rv-auth", () => { if (busy) return; list = null; cur = null; if (/^#subs/.test(location.hash)) render(true); });
   return {render, submitEssay, paint, isStu};
 })();
